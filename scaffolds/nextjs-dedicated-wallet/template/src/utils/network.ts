@@ -10,23 +10,24 @@ export enum Network {
 }
 
 export const getNetworkUrl = () => {
+  const rpcUrl = process.env.NEXT_PUBLIC_RPC_URL?.trim();
   switch (process.env.NEXT_PUBLIC_BLOCKCHAIN_NETWORK) {
     case Network.POLYGON:
-      return 'https://polygon-rpc.com/';
+      return rpcUrl || 'https://polygon-rpc.com/';
     case Network.POLYGON_AMOY:
-      return 'https://rpc-amoy.polygon.technology/';
+      return rpcUrl || 'https://rpc-amoy.polygon.technology/';
     case Network.ETHEREUM_SEPOLIA:
-      return 'https://eth-sepolia.g.alchemy.com/v2/fYFybLQFR9Zr2GCRcgALmAktStFKr0i0';
+      return rpcUrl || 'https://ethereum-sepolia-rpc.publicnode.com';
     case Network.ETHEREUM:
-      return 'https://eth-mainnet.g.alchemy.com/v2/fYFybLQFR9Zr2GCRcgALmAktStFKr0i0';
+      return rpcUrl || 'https://ethereum-rpc.publicnode.com';
     case Network.ETHERLINK:
-      return 'https://node.mainnet.etherlink.com';
+      return rpcUrl || 'https://node.mainnet.etherlink.com';
     case Network.ETHERLINK_TESTNET:
-      return 'https://node.ghostnet.etherlink.com';
+      return rpcUrl || 'https://node.ghostnet.etherlink.com';
     case Network.ZKSYNC:
-      return 'https://mainnet.era.zksync.io';
+      return rpcUrl || 'https://mainnet.era.zksync.io';
     case Network.ZKSYNC_SEPOLIA:
-      return 'https://zksync-era-sepolia.blockpi.network/v1/rpc/public';
+      return rpcUrl || 'https://zksync-era-sepolia.blockpi.network/v1/rpc/public';
     default:
       throw new Error('Network not supported');
   }

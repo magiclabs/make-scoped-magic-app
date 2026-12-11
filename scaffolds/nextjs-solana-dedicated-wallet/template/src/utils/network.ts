@@ -4,11 +4,12 @@ export enum Network {
 }
 
 export const getNetworkUrl = () => {
+  const rpcUrl = process.env.NEXT_PUBLIC_RPC_URL?.trim();
   switch (process.env.NEXT_PUBLIC_BLOCKCHAIN_NETWORK) {
     case Network.SOLANA_DEVNET:
-      return 'https://solana-devnet.g.alchemy.com/v2/NUZZICdM-417xyZwDhka3615uai5GQFr';
+      return rpcUrl || 'https://api.devnet.solana.com';
     case Network.SOLANA_MAINNET_BETA:
-      return 'https://solana-mainnet.g.alchemy.com/v2/9nCoa06gjvDwYyTdV5ruBp2Qe4_wZnaO';
+      return rpcUrl || 'https://solana-rpc.publicnode.com';
     default:
       throw new Error('Network not supported');
   }
